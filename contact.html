@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - МеталлПром 2025</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>МеталлПром 2025</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Продукция</a></li>
+                <li><a href="technologies.html">Технологии</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+                <li><a href="about.html">О компании</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-hero">
+            <h2>Свяжитесь с нами</h2>
+            <p>Производственные мощности и отделы продаж по всей России</p>
+        </section>
+
+        <section class="contact-content">
+            <div class="contact-form">
+                <h3>Форма обратной связи</h3>
+                
+                <!-- ВЫПОЛНЕНО ТРЕБОВАНИЕ 3: Новые элементы управления форм HTML5 -->
+                <form id="steel-contact-form">
+                    <div class="form-group">
+                        <label for="name">Ваше имя:</label>
+                        <input type="text" id="name" name="name" required 
+                               placeholder="Введите ваше имя">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email для связи:</label>
+                        <input type="email" id="email" name="email" required
+                               placeholder="example@mail.ru">
+                        <!-- Элемент 1: type="email" с автоматической валидацией -->
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон:</label>
+                        <input type="tel" id="phone" name="phone" 
+                               pattern="[0-9]{10}" placeholder="9123456789">
+                        <!-- Элемент 2: type="tel" -->
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-type">Тип продукции:</label>
+                        <input list="products" id="product-type" name="product-type">
+                        <datalist id="products">
+                            <!-- Элемент 3: datalist с автодополнением -->
+                            <option value="Арматура А500С">
+                            <option value="Лист горячекатаный">
+                            <option value="Уголок стальной">
+                            <option value="Швеллер">
+                            <option value="Полоса стальная"></option>
+                            <option value="Труба профильная">
+                        </datalist>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Объем заказа (тонн):</label>
+                        <input type="number" id="quantity" name="quantity" 
+                               min="1" max="1000" value="10">
+                        <!-- Элемент 4: type="number" с ограничениями -->
+                    </div>
+
+                    <div class="form-group">
+                        <label for="delivery-date">Желаемая дата поставки:</label>
+                        <input type="date" id="delivery-date" name="delivery-date"
+                               min="2025-02-01">
+                        <!-- Элемент 5: type="date" календарь -->
+                    </div>
+
+                    <div class="form-group">
+                        <label for="steel-grade">Марка стали:</label>
+                        <select id="steel-grade" name="steel-grade">
+                            <option value="Ст3">Ст3</option>
+                            <option value="09Г2С">09Г2С</option>
+                            <option value="А500С">А500С</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="coating-color">Цвет защитного покрытия:</label>
+                        <input type="color" id="coating-color" name="coating-color" value="#2c3e50">
+                        <small class="color-hint">Для оцинкованной или окрашенной продукции</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="comments">Дополнительные требования:</label>
+                        <textarea id="comments" name="comments" 
+                                  placeholder="Особые условия поставки или обработки..."></textarea>
+                    </div>
+
+                    <button type="submit">Отправить запрос</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h3>Наши контакты</h3>
+                <div class="address">
+                    <h4>Главный офис:</h4>
+                    <p>г. Москва, ул. Металлургов, 15</p>
+                    <p>Телефон: +7 (495) 123-45-67</p>
+                </div>
+                
+                <div class="address">
+                    <h4>Производство:</h4>
+                    <p>г. Магнитогорск, пр. Ленина, 89</p>
+                    <p>Телефон: +7 (3519) 45-67-89</p>
+                </div>
+
+                <!-- ВЫПОЛНЕНО ТРЕБОВАНИЕ 7: Geolocation API -->
+                <div class="geolocation">
+                    <h4>Ваше местоположение:</h4>
+                    <button id="get-location-btn">Определить мое местоположение</button>
+                    <div id="location-result"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p class="footer-copyright">&copy; 2025 МеталлПром. Все права защищены.</p>
+    </footer>
+
+     <script src="js/storage.js"></script>
+    <script src="js/geolocation.js"></script>
+    <script src="js/form-handler.js"></script>
+
+</body>
+</html>
